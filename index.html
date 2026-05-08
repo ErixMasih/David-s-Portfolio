@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>David Patel — Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+--black:#000;
+--deep:#020510;
+--navy:#060d2e;
+--navy-mid:#0d1b6e;
+--glow:#1a2fff;
+--soft:#3d6eff;
+--pale:#6e92ff;
+--white:#eef0ff;
+--muted:#8892b0;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--black);
+color:var(--white);
+font-family:'Jost',sans-serif;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* CURSOR */
+
+.cursor{
+position:fixed;
+top:0;
+left:0;
+width:10px;
+height:10px;
+background:var(--soft);
+border-radius:50%;
+pointer-events:none;
+z-index:9999;
+box-shadow:0 0 14px var(--soft);
+}
+
+.cursor-ring{
+position:fixed;
+top:0;
+left:0;
+width:38px;
+height:38px;
+border:1px solid rgba(61,110,255,.5);
+border-radius:50%;
+pointer-events:none;
+z-index:9998;
+}
+
+/* BACKGROUND */
+
+.grid-bg{
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(26,47,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(26,47,255,.03) 1px, transparent 1px);
+background-size:70px 70px;
+pointer-events:none;
+}
+
+.orb{
+position:fixed;
+border-radius:50%;
+filter:blur(100px);
+pointer-events:none;
+}
+
+.orb-1{
+width:500px;
+height:500px;
+background:rgba(13,27,110,.35);
+top:-100px;
+right:-100px;
+}
+
+.orb-2{
+width:350px;
+height:350px;
+background:rgba(26,47,255,.15);
+bottom:-100px;
+left:-100px;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 60px;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(20px);
+z-index:1000;
+border-bottom:1px solid rgba(61,110,255,.1);
+}
+
+.nav-logo{
+font-family:'Cormorant Garamond',serif;
+font-size:1.7rem;
+font-weight:700;
+color:white;
+text-decoration:none;
+letter-spacing:2px;
+}
+
+.nav-logo em{
+color:var(--soft);
+font-style:normal;
+}
+
+.nav-links{
+display:flex;
+gap:10px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+font-size:.7rem;
+letter-spacing:3px;
+color:var(--muted);
+padding:8px 18px;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:white;
+}
+
+.nav-cta{
+border:1px solid rgba(61,110,255,.4);
+color:var(--pale)!important;
+}
+
+/* HERO */
+
+#home{
+min-height:100vh;
+display:flex;
+align-items:center;
+padding:100px 60px;
+position:relative;
+}
+
+.hero-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+max-width:1200px;
+margin:auto;
+width:100%;
+align-items:center;
+}
+
+.hero-eyebrow{
+font-size:.65rem;
+letter-spacing:5px;
+color:var(--soft);
+margin-bottom:20px;
+}
+
+.hero-name{
+font-family:'Cormorant Garamond',serif;
+font-size:5rem;
+line-height:1;
+margin-bottom:10px;
+}
+
+.hero-name .last{
+background:linear-gradient(135deg,var(--pale),var(--soft));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-divider{
+width:200px;
+height:1px;
+background:linear-gradient(90deg,var(--soft),transparent);
+margin:25px 0;
+}
+
+.hero-role{
+font-size:1.1rem;
+letter-spacing:2px;
+color:var(--muted);
+margin-bottom:25px;
+}
+
+.hero-role span{
+color:var(--pale);
+}
+
+.hero-bio{
+font-size:.95rem;
+line-height:1.9;
+color:var(--muted);
+max-width:500px;
+margin-bottom:40px;
+}
+
+.hero-btns{
+display:flex;
+gap:16px;
+}
+
+.btn-fill{
+padding:15px 35px;
+background:linear-gradient(135deg,var(--glow),var(--soft));
+color:white;
+text-decoration:none;
+font-size:.65rem;
+letter-spacing:3px;
+}
+
+.btn-ghost{
+padding:15px 35px;
+border:1px solid rgba(61,110,255,.4);
+color:var(--pale);
+text-decoration:none;
+font-size:.65rem;
+letter-spacing:3px;
+}
+
+.hero-photo-wrap{
+display:flex;
+justify-content:center;
+}
+
+.photo-frame{
+width:340px;
+height:420px;
+position:relative;
+}
+
+.photo-img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* SECTION */
+
+section{
+padding:120px 60px;
+}
+
+.sw{
+max-width:1100px;
+margin:auto;
+}
+
+.eyebrow{
+font-size:.6rem;
+letter-spacing:5px;
+color:var(--soft);
+display:block;
+margin-bottom:15px;
+}
+
+.s-title{
+font-family:'Cormorant Garamond',serif;
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.s-line{
+width:60px;
+height:1px;
+background:linear-gradient(90deg,var(--glow),var(--soft));
+margin-bottom:50px;
+}
+
+/* ABOUT */
+
+#about .sw{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+}
+
+.about-text p{
+line-height:1.9;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.about-tags{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:25px;
+}
+
+.a-tag{
+padding:8px 16px;
+border:1px solid rgba(61,110,255,.3);
+font-size:.6rem;
+letter-spacing:2px;
+color:var(--pale);
+}
+
+.info-row{
+padding:20px;
+border:1px solid rgba(61,110,255,.2);
+margin-bottom:18px;
+background:rgba(2,5,16,.5);
+}
+
+.info-label{
+font-size:.6rem;
+letter-spacing:2px;
+color:var(--muted);
+display:block;
+margin-bottom:6px;
+}
+
+.info-val{
+font-size:1rem;
+}
+
+/* SKILLS */
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:18px;
+}
+
+.sk-card{
+padding:30px 20px;
+border:1px solid rgba(61,110,255,.2);
+background:rgba(2,5,16,.5);
+text-align:center;
+}
+
+.sk-icon{
+font-size:2rem;
+display:block;
+margin-bottom:15px;
+}
+
+.sk-name{
+display:block;
+letter-spacing:3px;
+font-size:.7rem;
+color:var(--pale);
+margin-bottom:8px;
+}
+
+.sk-level{
+font-size:.6rem;
+color:var(--muted);
+}
+
+/* PROJECTS */
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:24px;
+}
+
+.proj-card{
+padding:30px;
+border:1px solid rgba(61,110,255,.2);
+background:rgba(2,5,16,.5);
+}
+
+.proj-tag{
+font-size:.55rem;
+letter-spacing:3px;
+color:var(--soft);
+display:block;
+margin-bottom:15px;
+}
+
+.proj-title{
+font-family:'Cormorant Garamond',serif;
+font-size:1.6rem;
+margin-bottom:10px;
+}
+
+.proj-desc{
+font-size:.9rem;
+line-height:1.8;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.proj-stack{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.proj-chip{
+padding:6px 12px;
+border:1px solid rgba(61,110,255,.25);
+font-size:.55rem;
+letter-spacing:2px;
+color:var(--pale);
+}
+
+/* CONTACT */
+
+#contact{
+text-align:center;
+}
+
+.contact-email{
+font-size:2.3rem;
+font-family:'Cormorant Garamond',serif;
+text-decoration:none;
+color:white;
+display:inline-block;
+margin:20px 0 40px;
+}
+
+.socials{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.soc-btn{
+padding:12px 28px;
+border:1px solid rgba(61,110,255,.25);
+text-decoration:none;
+font-size:.6rem;
+letter-spacing:3px;
+color:var(--muted);
+}
+
+footer{
+text-align:center;
+padding:30px;
+border-top:1px solid rgba(61,110,255,.1);
+font-size:.7rem;
+letter-spacing:3px;
+color:var(--muted);
+}
+
+footer span{
+color:var(--pale);
+}
+
+@media(max-width:900px){
+
+.hero-container,
+#about .sw{
+grid-template-columns:1fr;
+}
+
+.hero-name{
+font-size:4rem;
+}
+
+nav{
+padding:0 20px;
+}
+
+section,
+#home{
+padding:100px 20px;
+}
+
+.photo-frame{
+width:260px;
+height:320px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="grid-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+
+<nav>
+<a href="#home" class="nav-logo">David <em>Patel</em></a>
+
+<ul class="nav-links">
+<li><a href="#home">HOME</a></li>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#skills">SKILLS</a></li>
+<li><a href="#projects">PROJECTS</a></li>
+<li><a href="#contact" class="nav-cta">CONTACT</a></li>
+</ul>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="hero-container">
+
+<div>
+
+<p class="hero-eyebrow">PORTFOLIO · 2026</p>
+
+<h1 class="hero-name">
+<span class="first">David</span>
+<span class="last">Patel.</span>
+</h1>
+
+<div class="hero-divider"></div>
+
+<p class="hero-role">
+I'm a <span id="typed"></span>
+</p>
+
+<p class="hero-bio">
+I help brands grow through creative marketing, cinematic visuals, and AI-powered strategies. From social media campaigns to content creation and photography — I create digital experiences that leave a lasting impact.
+</p>
+
+<div class="hero-btns">
+<a href="#projects" class="btn-fill">VIEW WORK</a>
+<a href="#contact" class="btn-ghost">CONTACT</a>
+</div>
+
+</div>
+
+<div class="hero-photo-wrap">
+<div class="photo-frame">
+<img src="david.jpg" class="photo-img">
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="sw">
+
+<div class="about-text">
+
+<span class="eyebrow">// ABOUT ME</span>
+<h2 class="s-title">Who I Am</h2>
+<div class="s-line"></div>
+
+<p>
+Hey, I'm <strong>David Patel</strong> — a marketing expert, content creator, and photographer passionate about building brands that stand out online.
+</p>
+
+<p>
+I combine creative storytelling with modern AI tools to produce powerful campaigns, engaging visuals, and high-performing social media content.
+</p>
+
+<div class="about-tags">
+<span class="a-tag">MARKETING</span>
+<span class="a-tag">AI TOOLS</span>
+<span class="a-tag">CONTENT CREATION</span>
+<span class="a-tag">PHOTOGRAPHY</span>
+<span class="a-tag">BRANDING</span>
+</div>
+
+</div>
+
+<div>
+
+<div class="info-row">
+<span class="info-label">FOCUS</span>
+<span class="info-val">Digital Marketing & Branding</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">CONTENT</span>
+<span class="info-val">Short Form Content & Reels</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">PHOTOGRAPHY</span>
+<span class="info-val">Visual Storytelling</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">AI</span>
+<span class="info-val">AI Content & Automation</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="sw">
+
+<span class="eyebrow">// SKILLS</span>
+<h2 class="s-title">What I Do</h2>
+<div class="s-line"></div>
+
+<div class="skills-grid">
+
+<div class="sk-card">
+<span class="sk-icon">📈</span>
+<span class="sk-name">Marketing</span>
+<span class="sk-level">Growth Strategy</span>
+</div>
+
+<div class="sk-card">
+<span class="sk-icon">🎬</span>
+<span class="sk-name">Content Creation</span>
+<span class="sk-level">Short Form Videos</span>
+</div>
+
+<div class="sk-card">
+<span class="sk-icon">📷</span>
+<span class="sk-name">Photography</span>
+<span class="sk-level">Visual Storytelling</span>
+</div>
+
+<div class="sk-card">
+<span class="sk-icon">🤖</span>
+<span class="sk-name">AI Tools</span>
+<span class="sk-level">Automation & AI Content</span>
+</div>
+
+<div class="sk-card">
+<span class="sk-icon">🎨</span>
+<span class="sk-name">Branding</span>
+<span class="sk-level">Creative Direction</span>
+</div>
+
+<div class="sk-card">
+<span class="sk-icon">📱</span>
+<span class="sk-name">Social Media</span>
+<span class="sk-level">Instagram & TikTok</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="sw">
+
+<span class="eyebrow">// PROJECTS</span>
+<h2 class="s-title">Featured Work</h2>
+<div class="s-line"></div>
+
+<div class="projects-grid">
+
+<div class="proj-card">
+
+<span class="proj-tag">// BRANDING · SOCIAL MEDIA</span>
+
+<h3 class="proj-title">Luxury Brand Campaign</h3>
+
+<p class="proj-desc">
+Built a premium social media campaign for a fashion brand focused on engagement, storytelling, and audience growth.
+</p>
+
+<div class="proj-stack">
+<span class="proj-chip">MARKETING</span>
+<span class="proj-chip">BRANDING</span>
+<span class="proj-chip">SOCIAL MEDIA</span>
+</div>
+
+</div>
+
+<div class="proj-card">
+
+<span class="proj-tag">// AI · AUTOMATION</span>
+
+<h3 class="proj-title">AI Content System</h3>
+
+<p class="proj-desc">
+Created an AI-powered workflow that generates content ideas, captions, and optimized marketing copy for creators.
+</p>
+
+<div class="proj-stack">
+<span class="proj-chip">AI</span>
+<span class="proj-chip">AUTOMATION</span>
+<span class="proj-chip">CONTENT</span>
+</div>
+
+</div>
+
+<div class="proj-card">
+
+<span class="proj-tag">// VISUALS · PHOTOGRAPHY</span>
+
+<h3 class="proj-title">Creative Visual Portfolio</h3>
+
+<p class="proj-desc">
+Produced cinematic photography and modern visuals for influencers, brands, and digital campaigns.
+</p>
+
+<div class="proj-stack">
+<span class="proj-chip">PHOTOGRAPHY</span>
+<span class="proj-chip">EDITING</span>
+<span class="proj-chip">CREATIVE</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="sw">
+
+<span class="eyebrow">// CONTACT</span>
+
+<h2 class="s-title">Let's Work Together</h2>
+
+<div class="s-line" style="margin:auto auto 40px;"></div>
+
+<p style="color:var(--muted);max-width:600px;margin:auto;line-height:1.9;">
+Interested in building your brand, growing online, or creating impactful visuals? Let's connect and create something powerful together.
+</p>
+
+<a href="mailto:davidpatel7830@gmail.com" class="contact-email">
+davidpatel@gmail.com
+</a>
+
+<div class="socials">
+
+<a href="#" class="soc-btn">INSTAGRAM</a>
+<a href="#" class="soc-btn">YOUTUBE</a>
+<a href="#" class="soc-btn">LINKEDIN</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+Portfolio of <span>David Patel</span> · Designed & Built by <span>Erix Masih</span>
+</footer>
+
+<script>
+
+/* CURSOR */
+
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+
+let mouseX=0;
+let mouseY=0;
+let ringX=0;
+let ringY=0;
+
+document.addEventListener('mousemove',(e)=>{
+mouseX=e.clientX;
+mouseY=e.clientY;
+
+cursor.style.transform=`translate(${mouseX-5}px,${mouseY-5}px)`;
+});
+
+function animateRing(){
+ringX+=(mouseX-ringX-19)*0.13;
+ringY+=(mouseY-ringY-19)*0.13;
+
+ring.style.transform=`translate(${ringX}px,${ringY}px)`;
+
+requestAnimationFrame(animateRing);
+}
+
+animateRing();
+
+/* TYPING */
+
+const roles=[
+'Marketing Expert',
+'Content Creator',
+'Photographer',
+'AI Strategist',
+'Creative Director'
+];
+
+let roleIndex=0;
+let charIndex=0;
+let deleting=false;
+
+const typed=document.getElementById('typed');
+
+function typeEffect(){
+
+const current=roles[roleIndex];
+
+if(!deleting){
+
+typed.textContent=current.slice(0,++charIndex);
+
+if(charIndex===current.length){
+deleting=true;
+setTimeout(typeEffect,1600);
+return;
+}
+
+}else{
+
+typed.textContent=current.slice(0,--charIndex);
+
+if(charIndex===0){
+deleting=false;
+roleIndex=(roleIndex+1)%roles.length;
+}
+
+}
+
+setTimeout(typeEffect,deleting?60:90);
+
+}
+
+typeEffect();
+
+</script>
+
+</body>
+</html>
